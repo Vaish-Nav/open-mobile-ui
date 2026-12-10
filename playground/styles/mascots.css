@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "../../components/mascots/theme.css";
+@source "../../components/mascots";
+@source "../frame.tsx";

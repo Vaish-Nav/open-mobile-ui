@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "../../components/mobile-patterns/theme.css";
+@source "../../components/mobile-patterns";
+@source "../frame.tsx";
