@@ -10,6 +10,9 @@ Liquid glass, playful game-like pop, motion, native mobile patterns, neobrutalis
   <img alt="Components" src="https://img.shields.io/badge/components-76-ff8f1f.svg">
 </p>
 
+<p align="center"><a href="https://vaish-nav.github.io/open-mobile-ui/"><img src="docs/open-mobile-ui-launch.gif" alt="Open Mobile UI in 15 seconds" width="860"></a><br>
+<sub>15-second launch video (sound on in the MP4) · <a href="playground/public/open-mobile-ui-launch.mp4">MP4</a> · <a href="https://vaish-nav.github.io/open-mobile-ui/">play it on the live gallery</a></sub></p>
+
 ![Open Mobile UI](docs/hero.png)
 
 ## How it's organised

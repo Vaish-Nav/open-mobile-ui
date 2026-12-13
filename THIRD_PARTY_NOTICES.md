@@ -23,3 +23,7 @@ Also adapted or bundled:
 Used as npm dependencies (not copied): [Vaul](https://github.com/emilkowalski/vaul) (MIT), [Sonner](https://github.com/emilkowalski/sonner) (MIT), [Konsta UI](https://github.com/konstaui/konsta) (MIT), [HeroUI](https://github.com/heroui-inc/heroui) (Apache-2.0), [react-kawaii](https://github.com/elizabetdev/react-kawaii) (MIT), [@rive-app/react-canvas](https://github.com/rive-app/rive-react) (MIT), [liquid-glass-react](https://github.com/rdev/liquid-glass-react) (MIT), [motion](https://github.com/motiondivision/motion) (MIT), [Hugeicons free](https://hugeicons.com) (MIT), [lucide](https://lucide.dev) (ISC). Their license texts for the copied ones are also in `licenses/`.
 
 Not included: React Bits (MIT + Commons Clause, not open source) and DuoLingo_Clone by DhavalDudheliya (no license). Duolingo is a trademark of Duolingo, Inc.; this project is not affiliated with it and ships none of its logos, mascots or fonts.
+
+## Launch video
+
+The launch video (`playground/public/open-mobile-ui-launch.mp4`) uses an original instrumental composed in code for this project (synthesized drums, bass and synths; source in `promo/music.py`). No third-party music or samples are used.

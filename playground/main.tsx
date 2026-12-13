@@ -14,6 +14,7 @@ function Gallery() {
           An open collection of mobile UI components for React and Tailwind CSS. Every component lives in its own folder:
           copy it into your app and make it yours. <a href={REPO}>GitHub</a>
         </p>
+        <video className="launch" src="open-mobile-ui-launch.mp4" poster="open-mobile-ui-launch.jpg" autoPlay muted loop playsInline controls aria-label="Open Mobile UI in 15 seconds" />
       </header>
       <nav>
         {categories.map((c) => (

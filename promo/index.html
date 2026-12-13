@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<!-- Made with the Bang Motion skill (MIT) -->
+<head>
+<meta charset="utf-8">
+<title>Open Mobile UI — 15 s launch film</title>
+<!--
+  STYLE BRIEF
+  Product + feel   : Open Mobile UI, 76 copy-paste mobile components that give any AI agent taste · playful, crafted, generous
+  Concept          : one continuous shot around ONE phone that re-skins (cand.: claim→how→result / rhythmic collage) — chosen because
+                     the repo's promise ("same app, many styles") must be SEEN
+  Fingerprint      : continuous shot · 6 beats · bland card → phone → 4 skins → wall of 76 → line → wordmark · open: bland AI UI · close: wordmark
+  Palette          : main #FF8F1F (repo components badge) · base #F7F5F0 (derived: warm calm light, like the brief) · ink #111 (gallery --ink)
+                     skin fields come from each component family (glass navy/magenta, brutal yellow/pink, clay lilac, pop green/orange)
+  Fonts            : Bricolage Grotesque 500/700 (display) · Nunito (the repo's own UI font) inside the phone
+  Emphasis         : one word in brand orange ("god"), nowhere else
+  Signature motion : toggle flip → screen + world re-skin from the knob outward
+  Background motion: drifting warm blobs + living grain; ghost style word drifting behind the phone
+  Transitions      : drop-into-card, card flip → phone, circle reveals from the toggle, pull-back into the wall, cut on beat to wordmark
+  Special moment   : pull-back — the phone becomes one tile in a tilted wall of all 76 real previews
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+:root{--brand:#FF8F1F;--base:#F7F5F0;--ink:#111;--muted:#6b6b6b}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink)}
+#filters{position:fixed;width:0;height:0}
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%);overflow:hidden;background:var(--base)}
+#world{position:absolute;inset:0;transform-origin:50% 50%}
+.abs{position:absolute}
+/* background: warm blobs + grain */
+#bg{position:absolute;inset:-200px;background:radial-gradient(120% 90% at 50% 0%,#FBFAF6 0%,var(--base) 55%,#F1EDE4 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(40px)}
+#b1{width:900px;height:900px;background:radial-gradient(circle,rgba(255,143,31,.22),transparent 65%)}
+#b2{width:800px;height:800px;background:radial-gradient(circle,rgba(255,196,140,.30),transparent 65%)}
+#b3{width:760px;height:760px;background:radial-gradient(circle,rgba(190,170,255,.20),transparent 65%)}
+#grain{position:absolute;inset:-100px;opacity:.10;mix-blend-mode:multiply;pointer-events:none;z-index:60;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* skin fields: revealed from the toggle knob */
+.fld{position:absolute;inset:0;clip-path:circle(0px at 1072px 452px)}
+#f-glass{background:radial-gradient(60% 70% at 20% 20%,#3a4cff 0%,transparent 60%),radial-gradient(60% 70% at 85% 80%,#c2268a 0%,transparent 60%),radial-gradient(50% 60% at 70% 10%,#0fb5a6 0%,transparent 60%),#0d1030}
+#f-brutal{background:#FFDE4D;background-image:radial-gradient(#111 2.2px,transparent 2.6px);background-size:44px 44px}
+#f-clay{background:radial-gradient(70% 70% at 30% 30%,#F3EDFF 0%,#D9CCFF 60%,#C6B5FB 100%)}
+#f-pop{background:radial-gradient(80% 80% at 50% 40%,#FFA640 0%,#FF8F1F 55%,#F27A00 100%)}
+.ghost{position:absolute;left:50%;top:50%;font-weight:800;font-size:400px;letter-spacing:-.04em;white-space:nowrap;
+  opacity:0;line-height:1}
+#g-glass{color:rgba(255,255,255,.13)}#g-brutal{color:#111;opacity:0}#g-clay{color:rgba(255,255,255,.7)}#g-pop{color:rgba(255,255,255,.22)}
+/* headline text */
+.line{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font-weight:500;letter-spacing:-.025em;visibility:hidden}
+.wd{display:inline-block;white-space:nowrap}
+.ch{display:inline-block;opacity:0;will-change:transform,opacity}
+.brand{color:var(--brand)}
+/* bland AI card */
+#meh{left:700px;top:430px;width:520px;height:360px;background:#fff;border:1px solid #d6d6d6;border-radius:6px;
+  font-family:Arial,Helvetica,sans-serif;color:#444;padding:28px 30px;box-shadow:0 2px 6px rgba(0,0,0,.08);opacity:0;transform-origin:50% 50%}
+#meh h4{font-size:30px;font-weight:700;margin-bottom:22px;color:#333}
+#meh .r{display:flex;justify-content:space-between;align-items:center;font-size:24px;padding:14px 0;border-top:1px solid #e5e5e5}
+#meh .t{width:54px;height:28px;border-radius:14px;background:#cfcfcf;position:relative}
+#meh .t:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff}
+#meh button{margin-top:26px;width:100%;height:56px;border:1px solid #bbb;background:#e8e8e8;color:#555;font:24px Arial;border-radius:4px}
+/* folder chip */
+#chip{left:0;top:0;display:flex;align-items:center;gap:16px;padding:18px 28px 18px 22px;background:#fff;border-radius:22px;
+  font-family:Nunito;font-weight:800;font-size:34px;color:var(--ink);box-shadow:0 18px 40px rgba(60,40,10,.18),0 2px 0 rgba(0,0,0,.04);opacity:0;white-space:nowrap}
+#chip svg{width:46px;height:46px}
+/* phone */
+#phoneWrap{left:760px;top:130px;width:400px;height:820px;perspective:1800px}
+#phone{position:absolute;inset:0;border-radius:64px;background:#111;padding:14px;box-shadow:0 50px 90px rgba(20,10,0,.28),0 10px 24px rgba(0,0,0,.18),inset 0 0 0 2px #2a2a2a;opacity:0;transform-origin:50% 50%}
+#screen{position:relative;width:372px;height:792px;border-radius:50px;overflow:hidden;background:#fff;font-family:Nunito,sans-serif}
+#island{position:absolute;left:50%;top:14px;width:110px;height:32px;margin-left:-55px;border-radius:16px;background:#000;z-index:30}
+.scr{position:absolute;inset:0;clip-path:circle(0px at 298px 308px)}
+.scr.s-meh{clip-path:none}
+.scr *{position:absolute}
+.scr .st{left:34px;top:20px;font-size:20px;font-weight:800}
+.scr h3{left:32px;top:88px;font-size:40px;font-weight:900;letter-spacing:-.01em}
+.scr .sub{left:32px;top:142px;font-size:21px;font-weight:700;opacity:.65}
+.scr .bar{left:32px;right:32px;top:196px;height:22px;border-radius:11px;overflow:hidden}
+.scr .bar i{left:0;top:0;bottom:0;width:64%}
+.scr .row{left:24px;right:24px;height:76px;display:flex;align-items:center;padding:0 18px;font-size:25px;font-weight:800}
+.scr .row span{position:static}
+.scr .r1{top:270px}.scr .r2{top:362px}
+.scr .tg{right:14px;top:14px;width:84px;height:48px;border-radius:24px}
+.scr .tg i{left:5px;top:5px;width:38px;height:38px;border-radius:50%}
+.scr .tg.on i{left:41px}
+.scr .chips{left:24px;right:24px;top:470px;height:64px;display:flex;gap:12px}
+.scr .chips b{position:static;flex:1;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
+.scr .cta{left:28px;right:28px;bottom:52px;height:92px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;letter-spacing:.02em}
+/* skin: meh (what agents make by default) */
+.s-meh{background:#fff;font-family:Arial,sans-serif!important;color:#444}
+.s-meh *{font-family:Arial,sans-serif;font-weight:400!important}
+.s-meh h3{font-weight:700!important;font-size:34px}
+.s-meh .bar{background:#e6e6e6;border-radius:0}.s-meh .bar i{background:#9a9a9a}
+.s-meh .row{border-top:1px solid #e3e3e3;left:32px;right:32px;padding:0;font-size:23px}
+.s-meh .tg{background:#cfcfcf;right:0}.s-meh .tg i{background:#fff}
+.s-meh .chips b{border:1px solid #ccc;color:#555;border-radius:3px}
+.s-meh .cta{background:#e8e8e8;border:1px solid #bbb;color:#555;border-radius:4px;font-size:24px}
+/* skin: liquid glass */
+.s-glass{background:radial-gradient(70% 50% at 10% 15%,#4458ff,transparent 60%),radial-gradient(70% 50% at 100% 70%,#d02a8f,transparent 60%),radial-gradient(70% 50% at 20% 100%,#11b8a4,transparent 60%),#0d1030;color:#fff}
+.s-glass .bar{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}.s-glass .bar i{background:linear-gradient(90deg,#8af0ff,#fff)}
+.s-glass .row{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);border-radius:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 30px rgba(0,0,0,.25);backdrop-filter:blur(14px)}
+.s-glass .tg{background:rgba(255,255,255,.22);box-shadow:inset 0 1px 1px rgba(255,255,255,.5)}.s-glass .tg i{background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.s-glass .tg.on{background:rgba(52,232,158,.75)}
+.s-glass .chips b{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:20px}
+.s-glass .chips b.sel{background:rgba(255,255,255,.85);color:#0d1030}
+.s-glass .cta{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.55);border-radius:46px;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 18px 40px rgba(0,0,0,.35)}
+/* skin: neobrutalism */
+.s-brutal{background:#FFF4C2;color:#111}
+.s-brutal .bar{background:#fff;border:3px solid #111;border-radius:0;height:26px}.s-brutal .bar i{background:#FF5C8A;border-right:3px solid #111}
+.s-brutal .row{background:#fff;border:3px solid #111;box-shadow:6px 6px 0 #111;border-radius:0}
+.s-brutal .tg{background:#fff;border:3px solid #111;border-radius:0;top:12px}.s-brutal .tg i{background:#111;border-radius:0;top:4px;left:4px;width:34px;height:34px}
+.s-brutal .tg.on{background:#7CF0C8}.s-brutal .tg.on i{left:40px}
+.s-brutal .chips b{background:#fff;border:3px solid #111;box-shadow:4px 4px 0 #111}
+.s-brutal .chips b.sel{background:#9B8CFF}
+.s-brutal .cta{background:#FF5C8A;border:3px solid #111;box-shadow:8px 8px 0 #111;border-radius:0;color:#111}
+/* skin: claymorphism */
+.s-clay{background:#EFE9FF;color:#4a3f74}
+.s-clay .bar{background:#E2D9FF;box-shadow:inset 3px 3px 6px rgba(120,90,200,.25),inset -3px -3px 6px #fff}.s-clay .bar i{background:linear-gradient(180deg,#B6F0D6,#7EDDB5);border-radius:11px}
+.s-clay .row{background:#F7F3FF;border-radius:30px;box-shadow:10px 14px 26px rgba(120,90,200,.22),inset -6px -6px 12px rgba(120,90,200,.12),inset 6px 6px 12px #fff}
+.s-clay .tg{background:#E4DCFF;box-shadow:inset 3px 3px 6px rgba(120,90,200,.3),inset -3px -3px 6px #fff}.s-clay .tg i{background:#FFB3D1;box-shadow:3px 5px 8px rgba(200,80,140,.35),inset -3px -3px 6px rgba(0,0,0,.08),inset 3px 3px 6px rgba(255,255,255,.7)}
+.s-clay .chips b{background:#F7F3FF;border-radius:26px;box-shadow:6px 8px 16px rgba(120,90,200,.18),inset -4px -4px 8px rgba(120,90,200,.1),inset 4px 4px 8px #fff}
+.s-clay .chips b.sel{background:#C9F2E0}
+.s-clay .cta{background:#FFB3D1;color:#7a2350;border-radius:46px;box-shadow:12px 16px 30px rgba(200,80,140,.35),inset -8px -8px 16px rgba(160,40,100,.18),inset 8px 8px 16px rgba(255,255,255,.6)}
+/* skin: playful pop */
+.s-pop{background:#fff;color:#3c3c3c}
+.s-pop h3{color:#3c3c3c}
+.s-pop .bar{background:#E5E5E5;height:24px;border-radius:12px}.s-pop .bar i{background:#58CC02;border-radius:12px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08),inset 0 5px 0 rgba(255,255,255,.35)}
+.s-pop .row{background:#fff;border:3px solid #E5E5E5;border-bottom-width:6px;border-radius:22px}
+.s-pop .tg{background:#E5E5E5}.s-pop .tg i{background:#fff;box-shadow:0 3px 0 #cfcfcf}
+.s-pop .tg.on{background:#1CB0F6}
+.s-pop .chips b{background:#fff;border:3px solid #E5E5E5;border-bottom-width:6px;border-radius:18px;color:#777}
+.s-pop .chips b.sel{border-color:#84D8FF;background:#DDF4FF;color:#1899D6}
+.s-pop .cta{background:#58CC02;color:#fff;border-radius:22px;box-shadow:0 8px 0 #46A302;text-transform:uppercase;font-size:28px}
+.s-pop .xp{right:30px;top:86px;font-size:28px;font-weight:900;color:#FF9600}
+/* cursor */
+#cur{left:0;top:0;width:58px;height:58px;z-index:50;opacity:0;transform-origin:8px 6px}
+#ring{left:0;top:0;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:5px solid var(--brand);opacity:0;z-index:49}
+/* wall */
+#wallWrap{position:absolute;inset:0;perspective:1700px;opacity:0;visibility:hidden}
+#wall{position:absolute;left:50%;top:50%;display:grid;grid-template-columns:repeat(13,150px);gap:26px;transform-style:preserve-3d}
+#wall img{width:150px;height:325px;border-radius:20px;object-fit:cover;display:block;box-shadow:0 14px 30px rgba(60,40,10,.14);background:#fff}
+#pocket{position:absolute;left:50%;top:50%;width:1300px;height:640px;margin:-320px 0 0 -650px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(247,245,240,.97) 0%,rgba(247,245,240,.9) 55%,rgba(247,245,240,0) 100%);opacity:0}
+#count{left:0;right:0;top:322px;text-align:center;font-weight:700;font-size:300px;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;opacity:0}
+#countL{left:0;right:0;top:640px;text-align:center;font-weight:500;font-size:64px;letter-spacing:-.02em;opacity:0}
+/* end */
+#end{position:absolute;left:0;right:0;top:400px;display:flex;justify-content:center;align-items:center;gap:40px;visibility:hidden}
+#mark{width:150px;height:150px;border-radius:42px;background:linear-gradient(160deg,#FFA640,#FF8F1F 55%,#F27A00);box-shadow:0 24px 50px rgba(242,122,0,.35),inset 0 -8px 0 rgba(0,0,0,.08);position:relative}
+#mark i{position:absolute;left:50px;top:28px;width:50px;height:94px;border-radius:14px;border:7px solid #fff}
+#mark b{position:absolute;left:66px;top:98px;width:18px;height:6px;border-radius:3px;background:#fff}
+#word{font-weight:600;font-size:150px;letter-spacing:-.045em;white-space:nowrap}
+#url{position:absolute;left:0;right:0;top:640px;text-align:center;font-weight:500;font-size:40px;color:var(--muted);letter-spacing:-.01em;opacity:0}
+#url b{color:var(--ink);font-weight:600}
+#ui{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:none;gap:14px;padding:11px 18px;border-radius:16px;background:rgba(14,16,22,.9);font:13px system-ui;color:#A0A6B4;z-index:99;align-items:center}
+#ui.on{display:flex}#ui button{background:#262A34;color:#fff;border:none;padding:8px 16px;border-radius:9px;cursor:pointer}
+#scrub{width:360px}#clock{font-variant-numeric:tabular-nums;min-width:5.2ch}
+</style>
+</head>
+<body>
+<svg id="filters"><defs></defs></svg>
+<div id="stage">
+ <div id="world">
+  <div id="bg"><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div></div>
+  <div class="fld" id="f-glass"></div><div class="fld" id="f-brutal"></div><div class="fld" id="f-clay"></div><div class="fld" id="f-pop"></div>
+  <div id="ghosts" class="abs" style="inset:0"><div class="ghost" id="g-glass">Liquid glass</div><div class="ghost" id="g-brutal">Neobrutal</div><div class="ghost" id="g-clay">Clay</div><div class="ghost" id="g-pop">Playful pop</div></div>
+
+  <div class="line" id="l1" style="top:200px;font-size:112px"><span class="txt">Your AI designs like this</span></div>
+
+  <div id="meh" class="abs">
+   <h4>Settings</h4>
+   <div class="r">Reminders <span class="t"></span></div>
+   <div class="r">Sound <span class="t"></span></div>
+   <button>Submit</button>
+  </div>
+
+  <div id="wallWrap"><div id="wall"></div><div id="pocket"></div>
+   <div id="count" class="abs">0</div><div id="countL" class="abs">mobile components, ready to copy</div>
+  </div>
+
+  <div id="phoneWrap" class="abs"><div id="phone"><div id="screen"><div id="island"></div></div></div></div>
+
+  <div class="line" id="l2" style="top:420px;font-size:126px"><span class="txt">Make your AI a design</span> <span class="wd brand" id="god"><span class="ch">g</span><span class="ch">o</span><span class="ch">d</span></span></div>
+
+  <div id="end"><div id="mark"><i></i><b></b></div><div id="word"><span class="txt">Open Mobile UI</span></div></div>
+  <div id="url" class="abs">Free &amp; MIT · <b>github.com/Vaish-Nav/open-mobile-ui</b></div>
+
+  <div id="chip" class="abs"><svg viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4l2 2.2h7A2.5 2.5 0 0 1 21 8.7v8.8A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z" fill="#FF8F1F"/><path d="M3 9h18" stroke="#fff" stroke-width="1.4" opacity=".6"/></svg>open-mobile-ui</div>
+  <div id="ring" class="abs"></div>
+  <svg id="cur" class="abs" viewBox="0 0 32 32"><path d="M5 3l20 11.5-8.6 2.2 5.3 9.1-3.9 2.2-5.3-9.1L6.4 25z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+ </div>
+ <div id="grain"></div>
+</div>
+<div id="ui"><button id="btn-play">Pause</button><button id="btn-restart">Restart</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clock">0.00s</span></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* ---------- phone screens (one layer per skin) ---------- */
+const SKINS=['meh','glass','brutal','clay','pop'];
+const screenHTML=k=>`<div class="scr s-${k}" id="s-${k}">
+  <div class="st">9:41</div><h3>Daily goal</h3>${k==='pop'?'<div class="xp">⚡ 25</div>':''}
+  <div class="sub">Keep your streak going</div><div class="bar"><i></i></div>
+  <div class="row r1"><span>Reminders</span><b class="tg"><i></i></b></div>
+  <div class="row r2"><span>Sound</span><b class="tg on"><i></i></b></div>
+  <div class="chips"><b>Easy</b><b class="sel">Medium</b><b>Hard</b></div>
+  <div class="cta">Continue</div></div>`;
+$('#screen').insertAdjacentHTML('afterbegin',SKINS.map(screenHTML).join(''));
+/* ---------- wall of 76 real previews ---------- */
+const TILES="animations_animated-background animations_animated-circular-progress-bar animations_animated-list animations_animated-number animations_blur-fade animations_infinite-slider animations_magnetic animations_marquee animations_number-ticker animations_pulsating-button animations_ripple-button animations_shimmer-button animations_sliding-number animations_sparkles-text animations_text-effect animations_text-loop animations_text-shimmer animations_transition-panel claymorphism_bottom-nav claymorphism_button claymorphism_number-input claymorphism_progress claymorphism_segmented claymorphism_toggle liquid-glass_button liquid-glass_checkbox liquid-glass_navigation liquid-glass_permission-dialog liquid-glass_progress liquid-glass_rating liquid-glass_search-bar liquid-glass_sheet liquid-glass_slide-menu liquid-glass_slider liquid-glass_snackbar liquid-glass_splash-screen liquid-glass_stepper liquid-glass_toggle liquid-glass_webgl-action-button liquid-glass_webgl-button liquid-glass_webgl-card liquid-glass_webgl-date-reel liquid-glass_webgl-search liquid-glass_webgl-slide-to-confirm liquid-glass_webgl-switch liquid-glass_webgl-tabs liquid-glass_webgl-toast mascots_kawaii-mascot mascots_mascot-speech mascots_rive-avatar mascots_rive-rating mobile-patterns_bottom-sheet mobile-patterns_heroui-controls mobile-patterns_heroui-plan-card mobile-patterns_konsta-ios-settings mobile-patterns_konsta-material-list mobile-patterns_konsta-tabbar mobile-patterns_toast neobrutalism_avatar neobrutalism_badge neobrutalism_button neobrutalism_card neobrutalism_input neobrutalism_progress neobrutalism_switch neobrutalism_tabs playful-pop_answer-tile playful-pop_chunky-button playful-pop_feedback-banner playful-pop_hearts playful-pop_lesson-complete playful-pop_lesson-path playful-pop_progress-bar playful-pop_streak-counter playful-pop_word-bank playful-pop_xp-burst".split(' ');
+{ // deterministic shuffle so categories mix
+  let s=7; const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  const order=TILES.map(t=>[rnd(),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const all=[]; for(let i=0;i<13*8;i++) all.push(order[i%order.length]);
+  $('#wall').innerHTML=all.map(t=>`<img src="tiles/${t}.jpg" alt="">`).join('');
+}
+/* ---------- text helpers (split per char + directional blur) ---------- */
+const defs=$('#filters defs'); let fc=0;
+function makeBlur(){const id='mb'+(fc++),NS='http://www.w3.org/2000/svg';const f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-70%');f.setAttribute('y','-70%');f.setAttribute('width','240%');f.setAttribute('height','240%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);return{url:`url(#${id})`,node:g};}
+function splitChars(el){const words=(el.textContent||'').split(' ');el.textContent='';const out=[];
+  words.forEach((w,i)=>{const wr=document.createElement('span');wr.className='wd';
+    for(const c of w){const s=document.createElement('span');s.className='ch';s.textContent=c;wr.appendChild(s);out.push(s);}
+    el.appendChild(wr);if(i<words.length-1){const sp=document.createElement('span');sp.className='ch';sp.innerHTML='&nbsp;';el.appendChild(sp);out.push(sp);}});
+  return out;}
+
+const DURATION=15;
+const tl=gsap.timeline({paused:true});
+function blurTween(targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){const b=makeBlur(),o={v:from};
+  tl.set(targets,{filter:b.url},at);
+  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);
+  tl.set(targets,{filter:'none'},at+dur);}
+const inWords=(el,at,{dur=.6,st=.12}={})=>{const ch=$$('.ch',el),w=$$('.wd',el);tl.set(ch,{opacity:1},at);
+  tl.fromTo(w,{opacity:0,yPercent:50,rotateX:-60},{opacity:1,yPercent:0,rotateX:0,duration:dur,ease:'back.out(1.7)',stagger:st,immediateRender:false},at);};
+const inDepth=(el,at,{dur=.9,st=.016}={})=>{const ch=$$('.ch',el);
+  tl.fromTo(ch,{opacity:0,scale:2.3},{opacity:1,scale:1,duration:dur,ease:'expo.out',stagger:{each:st,from:'center'},immediateRender:false},at);blurTween(el,at,22,0,dur,{ease:'expo.out',ax:1,ay:1});};
+const inUp=(el,at,{dur=.8,st=.03}={})=>{const ch=$$('.ch',el);
+  tl.fromTo(ch,{opacity:0,yPercent:70,scaleY:1.4},{opacity:1,yPercent:0,scaleY:1,duration:dur,ease:'power4.out',stagger:st,immediateRender:false},at);blurTween(el,at,26,0,dur,{ax:.1,ay:1});};
+const outUp=(el,at,{dur=.38}={})=>{tl.to($$('.ch',el),{opacity:0,yPercent:-70,duration:dur,ease:'power2.in',stagger:.008},at);blurTween(el,at,0,40,dur+.1,{ease:'power2.in',ax:.1,ay:1});};
+const outDepth=(el,at,{dur=.45}={})=>{tl.to($$('.ch',el),{opacity:0,scale:2.4,duration:dur,ease:'power2.in',stagger:{each:.006,from:'center'}},at);blurTween(el,at,0,26,dur+.1,{ease:'power2.in',ax:1,ay:1});};
+
+splitChars($('#l1 .txt')); splitChars($('#l2 .txt')); splitChars($('#word .txt'));
+const rig=$('#world'), cur=$('#cur'), ring=$('#ring');
+const PH={x:760,y:130}, KNOB={x:1072,y:452};             // phone origin, Reminders toggle centre (stage px)
+const click=(at,x,y)=>{tl.set(ring,{x,y},at);tl.to(cur,{scale:.82,duration:.08,ease:'power2.in'},at);tl.to(cur,{scale:1,duration:.18,ease:'back.out(3)'},at+.08);
+  tl.fromTo(ring,{opacity:.9,scale:.2},{opacity:0,scale:1.4,duration:.55,ease:'power2.out',immediateRender:false},at+.04);};
+
+/* =============== 0 — 2.4  bland default UI =============== */
+tl.set('#l1',{visibility:'visible'},0);
+inWords($('#l1'),.15);
+tl.fromTo('#meh',{opacity:0,y:60,scale:.9},{opacity:1,y:0,scale:1,duration:.8,ease:'back.out(1.5)',immediateRender:false},1.0);
+tl.to('#meh',{rotation:-1.5,duration:.18,ease:'sine.inOut',yoyo:true,repeat:3},1.6);     // a little "meh" wobble
+tl.fromTo(rig,{scale:1},{scale:1.05,duration:2.4,ease:'sine.inOut',immediateRender:false},0);
+outUp($('#l1'),2.3);
+
+/* =============== 2.2 — 3.6  agent drops the library in, card flips into a phone =============== */
+tl.set(ring,{x:960,y:610},0);
+tl.fromTo('#chip',{opacity:0,x:1460,y:1000,rotation:8},{opacity:1,x:1260,y:860,rotation:4,duration:.5,ease:'power3.out',immediateRender:false},2.0);
+tl.fromTo(cur,{opacity:0,x:1560,y:930},{opacity:1,x:1360,y:895,duration:.5,ease:'power3.out',immediateRender:false},2.0);
+tl.to('#chip',{x:800,y:560,rotation:-3,duration:.55,ease:'power3.inOut'},2.45);
+tl.to(cur,{x:900,y:595,duration:.55,ease:'power3.inOut'},2.45);
+tl.to('#chip',{scale:.2,opacity:0,x:880,y:600,duration:.25,ease:'power2.in'},3.0);
+click(3.0,900,598);
+tl.to('#meh',{scale:1.06,duration:.12,ease:'power2.out'},3.05);
+tl.to('#meh',{rotationY:90,scale:1.25,opacity:.4,duration:.28,ease:'power2.in',transformPerspective:1600},3.18);
+tl.set('#meh',{opacity:0},3.46);
+tl.fromTo('#phone',{opacity:1,rotationY:-90,scale:.85,transformPerspective:1600},{rotationY:0,scale:1,duration:.65,ease:'back.out(1.3)',immediateRender:false},3.46);
+tl.to(rig,{scale:1,duration:.7,ease:'power2.inOut'},3.18);
+
+/* =============== 4.3 — 8.0  toggle flips re-skin the phone and the world =============== */
+tl.to(cur,{x:KNOB.x-2,y:KNOB.y-4,duration:.4,ease:'power3.inOut'},3.5);
+// camera follows the first important click, then backs off
+tl.to(rig,{scale:1.32,transformOrigin:`${KNOB.x}px ${KNOB.y}px`,duration:.45,ease:'power2.inOut'},3.45);
+tl.to(rig,{scale:1,duration:.7,ease:'power2.inOut'},4.3);
+const flips=[['meh','glass',3.9],['glass','brutal',4.9],['brutal','clay',5.9],['clay','pop',6.9]];
+const SCR_AT='298px 308px', FLD_AT=`${KNOB.x}px ${KNOB.y}px`;
+flips.forEach(([from,to,t],i)=>{
+  click(t,KNOB.x,KNOB.y);
+  tl.to(`#s-${from} .r1 .tg i`,{x:36,duration:.16,ease:'power2.out'},t+.02);
+  tl.fromTo(`#s-${to}`,{clipPath:`circle(0px at ${SCR_AT})`},{clipPath:`circle(900px at ${SCR_AT})`,duration:.55,ease:'power3.inOut',immediateRender:false},t+.1);
+  tl.fromTo(`#f-${to}`,{clipPath:`circle(0px at ${FLD_AT})`},{clipPath:`circle(2300px at ${FLD_AT})`,duration:.7,ease:'power3.inOut',immediateRender:false},t+.12);
+  if(i>0) tl.to(`#g-${from}`,{opacity:0,scale:.9,duration:.25,ease:'power2.in'},t+.1);
+  tl.fromTo(`#g-${to}`,{opacity:0,scale:1.25,x:180},{opacity:to==='brutal'?.9:1,scale:1,x:0,duration:.7,ease:'expo.out',immediateRender:false},t+.25);
+  tl.fromTo('#phone',{rotation:0},{rotation:i%2?-2.2:2.2,duration:.2,ease:'power2.out',yoyo:true,repeat:1,immediateRender:false},t+.12);
+});
+tl.to(cur,{opacity:0,x:KNOB.x+160,y:KNOB.y+260,duration:.4,ease:'power2.in'},7.45);
+// ghost words drift sideways while held
+tl.fromTo('#ghosts',{x:60},{x:-90,duration:3.6,ease:'none',immediateRender:false},4.0);
+gsap.set('.ghost',{xPercent:-50,yPercent:-50});
+
+/* =============== 7.9 — 10.6  pull back into the wall of 76 =============== */
+tl.to('#f-pop',{clipPath:`circle(0px at 960px 540px)`,duration:.7,ease:'power3.inOut'},7.95);
+tl.set(['#f-glass','#f-brutal','#f-clay'],{clipPath:`circle(0px at 960px 540px)`},7.8);
+tl.to('#g-pop',{opacity:0,duration:.3},7.95);
+tl.set('#wallWrap',{visibility:'visible'},7.95);
+tl.fromTo('#wallWrap',{opacity:0},{opacity:1,duration:.45,ease:'power1.out',immediateRender:false},8.0);
+tl.fromTo('#wall',{xPercent:-50,yPercent:-50,rotationX:22,rotationZ:-9,scale:2.7,z:0},{scale:1,duration:1.3,ease:'expo.inOut',immediateRender:false},7.95);
+tl.to('#phone',{scale:.37,duration:1.3,ease:'expo.inOut'},7.95);
+tl.to('#phone',{opacity:0,duration:.35,ease:'power1.in'},8.85);
+tl.fromTo('#pocket',{opacity:0,scale:.7},{opacity:1,scale:1,duration:.6,ease:'power2.out',immediateRender:false},8.9);
+tl.fromTo('#count',{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:'power3.out',immediateRender:false},9.0);
+{const o={v:0}; tl.fromTo(o,{v:0},{v:76,duration:1.1,ease:'power2.out',immediateRender:false,onUpdate(){$('#count').textContent=Math.round(o.v);}},9.0);}
+tl.fromTo('#countL',{opacity:0,y:30},{opacity:1,y:0,duration:.55,ease:'power3.out',immediateRender:false},9.5);
+tl.fromTo(rig,{scale:1},{scale:1.06,transformOrigin:'50% 50%',duration:2.4,ease:'sine.inOut',immediateRender:false},8.9);
+tl.to(['#count','#countL'],{opacity:0,y:-40,duration:.35,ease:'power2.in'},10.25);
+
+/* =============== 10.7 — 12.7  the promise =============== */
+tl.to('#wallWrap',{opacity:.22,duration:.5,ease:'power1.inOut'},10.35);
+tl.set('#l2',{visibility:'visible'},10.45);
+inDepth($('#l2'),10.5);
+tl.fromTo('#god',{scale:1},{scale:1.08,duration:.35,ease:'back.out(3)',yoyo:true,repeat:1,immediateRender:false},11.5);
+tl.to(rig,{scale:1.07,transformOrigin:'50% 50%',duration:2.1,ease:'sine.inOut'},10.5);
+outDepth($('#l2'),12.55);
+tl.to('#wallWrap',{opacity:0,duration:.4},12.55);
+
+/* =============== 12.8 — 15  wordmark =============== */
+tl.set(rig,{scale:1.06},13.0);
+tl.to(rig,{scale:1,duration:2,ease:'power2.out'},13.0);
+tl.set('#end',{visibility:'visible'},12.95);
+tl.fromTo('#mark',{scale:0,rotation:-25},{scale:1,rotation:0,duration:.75,ease:'back.out(2)',immediateRender:false},13.0);
+inUp($('#word'),13.1,{st:.035});
+tl.fromTo('#url',{opacity:0,y:24},{opacity:1,y:0,duration:.6,ease:'power3.out',immediateRender:false},13.5);
+tl.to(['#end','#url'],{opacity:0,duration:.3,ease:'power1.in'},14.7);
+tl.to({},{duration:.01},DURATION-.01);
+
+/* ---------- background lives on tl.time() only ---------- */
+function render(t){
+  gsap.set('#b1',{x:120+Math.sin(t*.35)*160,y:-120+Math.cos(t*.28)*90});
+  gsap.set('#b2',{x:1150+Math.cos(t*.3)*170,y:420+Math.sin(t*.4)*120});
+  gsap.set('#b3',{x:500+Math.sin(t*.22+1)*200,y:620+Math.cos(t*.33)*80});
+  const g=Math.floor(t*12); $('#grain').style.backgroundPosition=`${(g*67)%240}px ${(g*131)%240}px`;
+  gsap.set('#wall',{y:-t*14});
+}
+/* ---------- glue: fit, loop, debug, export hooks ---------- */
+const Q=new URLSearchParams(location.search), stage=$('#stage');
+const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;};
+addEventListener('resize',fit);fit();
+const clock=$('#clock'),scrub=$('#scrub'),btn=$('#btn-play');let scrubbing=false;
+(function frame(){const t=tl.time();render(t);clock.textContent=t.toFixed(2)+'s';if(!scrubbing)scrub.value=String(t/DURATION*1000);requestAnimationFrame(frame);})();
+const toggle=()=>{if(tl.paused()||tl.progress()>=1){if(tl.progress()>=1)tl.progress(0);tl.play();btn.textContent='Pause';}else{tl.pause();btn.textContent='Play';}};
+btn.onclick=toggle;$('#btn-restart').onclick=()=>{tl.pause(0);tl.play();};
+scrub.addEventListener('pointerdown',()=>{scrubbing=true;tl.pause();});addEventListener('pointerup',()=>scrubbing=false);
+scrub.addEventListener('input',()=>{tl.pause();tl.time(scrub.value/1000*DURATION);});
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();toggle();}if(/^[rR]$/.test(e.key)){tl.pause(0);tl.play();}});
+if(Q.has('debug'))$('#ui').classList.add('on');
+tl.eventCallback('onComplete',()=>tl.play(0));
+const seek=t=>{tl.pause();tl.time(t,false);render(t);};
+window.OPENER={tl,DURATION,seek,ready:false,W:1920,H:1080};
+Promise.all([document.fonts.ready,...$$('#wall img').map(i=>i.decode().catch(()=>{}))]).then(()=>{window.OPENER.ready=true;if(!Q.has('clean'))tl.play(0);});
+</script>
+</body>
+</html>
